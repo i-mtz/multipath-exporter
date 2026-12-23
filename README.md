@@ -73,8 +73,7 @@ After=network.target
 [Service]
 ExecStart=/usr/local/bin/multipathd_exporter
 Restart=always
-User=nobody
-Group=nogroup
+DynamicUser=True
 
 [Install]
 WantedBy=multi-user.target
