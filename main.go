@@ -131,7 +131,7 @@ func (collector *multipathCollector) Collect(ch chan<- prometheus.Metric) {
 
 }
 
-var listenAddress = flag.String("web.listen-address", "9101", "Listen address")
+var listenAddress = flag.String("web.listen-address", ":9101", "Listen address")
 
 func main() {
 	flag.Parse()
@@ -140,5 +140,6 @@ func main() {
 	prometheus.MustRegister(c)
 
 	http.Handle("/metrics", promhttp.Handler())
-	log.Fatal(http.ListenAndServe(fmt.Sprintf(":%s", *listenAddress), nil))
+	server := &http.Server{Addr: *listenAddress}
+	log.Fatal(server.ListenAndServe())
 }
